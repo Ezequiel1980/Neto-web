@@ -1,0 +1,18 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Logo</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;height:280px;background:var(--bg-elevated)}
+  .cell{display:flex;align-items:center;justify-content:center;position:relative}
+  .cell img{max-width:72%;max-height:72%;object-fit:contain}
+  .navy{background:var(--neto-navy)}
+  .white{background:#fff;border-right:1px solid var(--border-subtle);border-left:1px solid var(--border-subtle)}
+  .soft{background:var(--navy-050)}
+  .tag{position:absolute;bottom:10px;left:12px;font:500 10px/1 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3)}
+  .navy .tag{color:rgba(255,255,255,.5)}
+</style></head>
+<body>
+  <div class="cell navy"><img src="../assets/logo-transparent.png" alt=""><span class="tag">On navy</span></div>
+  <div class="cell white"><img src="../assets/logo-dark-on-light.png" alt=""><span class="tag">On white</span></div>
+  <div class="cell soft"><img src="../assets/logo-dark-on-light.png" alt=""><span class="tag">On tint</span></div>
+</body></html>

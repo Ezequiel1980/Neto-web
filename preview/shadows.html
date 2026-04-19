@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Shadows</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:28px;background:var(--bg);font-family:var(--font-sans)}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  .item{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .box{width:96px;height:72px;background:#fff;border-radius:10px}
+  .ol{background:rgba(31,39,50,.94)}
+  .lab{font-size:11px;font-weight:600;color:var(--fg-1)}
+  .px{font-family:var(--font-mono);font-size:10px;color:var(--fg-3);text-align:center;max-width:110px}
+</style></head>
+<body>
+  <div class="grid">
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-xs)"></div><div class="lab">xs</div><div class="px">subtle inset<br>card hover</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-sm)"></div><div class="lab">sm</div><div class="px">default card</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-md)"></div><div class="lab">md</div><div class="px">raised card</div></div>
+    <div class="item"><div class="box" style="box-shadow:var(--shadow-lg)"></div><div class="lab">lg</div><div class="px">popover / modal</div></div>
+    <div class="item"><div class="box ol" style="box-shadow:var(--shadow-overlay)"></div><div class="lab">overlay</div><div class="px">floating above<br>host app</div></div>
+  </div>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Iconography</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<style>
+  body{margin:0;padding:22px;background:var(--bg-elevated);font-family:var(--font-sans);color:var(--fg-1)}
+  .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:14px;align-items:start}
+  .icon{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--fg-2)}
+  .icon svg{width:22px;height:22px;stroke-width:1.75}
+  .icon span{font-size:10px;color:var(--fg-3);font-family:var(--font-mono)}
+  h4{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;font-weight:600}
+  .row{margin-bottom:14px}
+  .row:last-child{margin-bottom:0}
+</style></head>
+<body>
+  <div class="row">
+    <h4>Lucide · 1.75px stroke · inherit color</h4>
+    <div class="grid">
+      <div class="icon"><i data-lucide="trending-up"></i><span>trending</span></div>
+      <div class="icon"><i data-lucide="wallet"></i><span>wallet</span></div>
+      <div class="icon"><i data-lucide="car"></i><span>car</span></div>
+      <div class="icon"><i data-lucide="fuel"></i><span>fuel</span></div>
+      <div class="icon"><i data-lucide="map-pin"></i><span>pin</span></div>
+      <div class="icon"><i data-lucide="clock"></i><span>clock</span></div>
+      <div class="icon"><i data-lucide="bell"></i><span>bell</span></div>
+      <div class="icon"><i data-lucide="settings"></i><span>settings</span></div>
+      <div class="icon"><i data-lucide="check"></i><span>check</span></div>
+      <div class="icon"><i data-lucide="x"></i><span>x</span></div>
+    </div>
+  </div>
+  <div class="row">
+    <h4>Unicode glyphs (inline only)</h4>
+    <div style="font-family:var(--font-mono);font-size:18px;display:flex;gap:20px;color:var(--fg-1)">
+      <span style="color:var(--green-600)">↑ +$620</span>
+      <span style="color:#E23B3B">↓ −$80</span>
+      <span>→</span>
+      <span style="color:var(--green-600)">✓</span>
+      <span style="color:#E23B3B">✕</span>
+      <span>·</span>
+      <span>—</span>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body></html>

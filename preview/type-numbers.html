@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type numbers</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:24px;background:var(--bg-elevated);font-family:var(--font-sans)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border:1px solid var(--border-subtle);border-radius:var(--r-md);padding:18px}
+  .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);font-weight:600}
+  .amt{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+  .col{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:10px;font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:13px}
+  .col .k{color:var(--fg-3)}
+  .col .v{text-align:right;color:var(--fg-1);font-weight:500}
+</style></head>
+<body>
+  <div class="grid">
+    <div class="card">
+      <div class="lbl">Hero figure · 48/700</div>
+      <div class="amt" style="font-size:48px;color:var(--green-600)">+$1.420</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Overlay figure · 36/700</div>
+      <div class="amt" style="font-size:36px;color:var(--navy-900)">+$620</div>
+    </div>
+    <div class="card" style="grid-column:1 / -1">
+      <div class="lbl">Tabular breakdown</div>
+      <div class="col">
+        <div class="k">Tarifa</div><div class="v">$1.840</div>
+        <div class="k">Comisión (25%)</div><div class="v">−$460</div>
+        <div class="k">Combustible</div><div class="v">−$215</div>
+        <div class="k">Desgaste</div><div class="v">−$125</div>
+        <div class="k" style="color:var(--fg-1);font-weight:600">Neto</div><div class="v" style="color:var(--green-600)">+$1.040</div>
+      </div>
+    </div>
+  </div>
+</body></html>

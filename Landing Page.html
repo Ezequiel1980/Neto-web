@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neto · Sabe cuánto ganas antes de aceptar</title>
+<link rel="icon" href="assets/favicon-64.png">
+<link rel="stylesheet" href="colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#0F1319;
+    --bg-2:#141922;
+    --bg-3:#1A2029;
+    --panel:#1F2732;
+    --panel-2:#252E3B;
+    --border:rgba(255,255,255,.08);
+    --border-2:rgba(255,255,255,.14);
+    --fg:#F2F5F9;
+    --fg-2:#A7B2C0;
+    --fg-3:#6C7889;
+    --green:#0AAE4D;
+    --green-2:#5FD489;
+    --green-glow:rgba(10,174,77,.35);
+  }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:var(--font-sans);scroll-behavior:smooth}
+  body{overflow-x:hidden}
+  /* Override design-system light-mode heading colors — this page is dark mode */
+  h1,h2,h3,h4,h5,h6{color:var(--fg)}
+  p{color:var(--fg-2)}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--green);color:#fff}
+
+  /* Grid backdrop motif — subtle, evokes a data surface */
+  .grid-bg{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);
+  }
+
+  /* Navbar */
+  .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(15,19,25,.75);border-bottom:1px solid var(--border)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo img{width:28px;height:28px;border-radius:6px}
+  .nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--fg-2);font-weight:500}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{padding:9px 16px;background:var(--green);color:#fff;border-radius:10px;font-weight:600;font-size:13px}
+  @media (max-width:720px){.nav-links{display:none}}
+
+  /* Hero */
+  .hero{position:relative;padding:80px 24px 60px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  @media (max-width:960px){.hero{grid-template-columns:1fr;padding:48px 20px 30px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2);padding:6px 12px;background:rgba(10,174,77,.12);border:1px solid rgba(10,174,77,.25);border-radius:999px;width:fit-content}
+  .eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--green-2);box-shadow:0 0 8px var(--green-2)}
+  h1.hero-title{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:20px 0 18px;text-wrap:balance}
+  h1.hero-title .accent{color:var(--green-2);display:inline-block}
+  .hero-sub{font-size:18px;line-height:1.55;color:var(--fg-2);max-width:540px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;align-items:center}
+  .btn-primary{background:var(--green);color:#fff;padding:16px 26px;border-radius:12px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;box-shadow:0 8px 24px -8px var(--green-glow);transition:.15s cubic-bezier(.2,.8,.2,1)}
+  .btn-primary:hover{background:#0CC257;transform:translateY(-1px)}
+  .btn-ghost{padding:16px 22px;border-radius:12px;font-weight:600;font-size:14px;color:var(--fg);background:transparent;border:1px solid var(--border-2);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  .trust{margin-top:22px;display:flex;gap:22px;font-size:13px;color:var(--fg-3)}
+  .trust span{display:inline-flex;align-items:center;gap:6px}
+  .trust i{width:14px;height:14px;color:var(--green-2)}
+
+  /* Hero phone */
+  .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:520px}
+  .phone{
+    position:relative;width:300px;height:636px;border-radius:40px;
+    background:#0a0d12;
+    border:8px solid #0a0d12;
+    box-shadow:0 40px 120px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06), inset 0 0 0 1px rgba(255,255,255,.04);
+    overflow:hidden;
+  }
+  .phone-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .phone-screen{position:absolute;inset:0;background:#20272f;display:flex;flex-direction:column}
+  /* Cabify-style host app behind */
+  .host{flex:1;background:
+    radial-gradient(circle at 30% 40%,rgba(107,31,177,.35),transparent 55%),
+    radial-gradient(circle at 70% 70%,rgba(60,90,140,.25),transparent 50%),
+    linear-gradient(135deg,#2b2f3a,#1a1d25);
+    position:relative;
+  }
+  .host::after{content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:28px 28px;
+  }
+  .host-top{position:relative;padding:52px 18px 12px;display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:12px}
+  .host-top .cdot{width:22px;height:22px;border-radius:999px;background:#6B1FB1;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+  .host-pin{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:#6B1FB1;box-shadow:0 0 0 8px rgba(107,31,177,.25),0 0 0 16px rgba(107,31,177,.12)}
+  /* Overlay card */
+  .ocard{
+    position:absolute;left:14px;right:14px;bottom:22px;
+    background:rgba(26,32,41,.92);backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;padding:16px;
+    box-shadow:0 20px 40px -12px rgba(0,0,0,.6);
+    color:#fff;
+  }
+  .ocard-handle{width:32px;height:3px;background:rgba(255,255,255,.2);border-radius:2px;margin:-6px auto 10px}
+  .ocard-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .ocard-head .left{color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px}
+  .ocard-head .left .pd{width:14px;height:14px;border-radius:99px;background:#6B1FB1;display:inline-flex;align-items:center;justify-content:center;font-size:8px;color:#fff}
+  .ocard-verdict{color:var(--green-2)}
+  .ocard-amt{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:800;font-size:42px;letter-spacing:-.03em;color:var(--green-2);line-height:1;margin:8px 0 2px}
+  .ocard-sub{font-size:12px;color:rgba(255,255,255,.65)}
+  .ocard-meta{display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,.7)}
+  .ocard-btns{display:flex;gap:6px;margin-top:12px}
+  .ocard-btns button{flex:1;padding:9px;border:0;border-radius:9px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
+  .ocard-btns .reject{background:rgba(255,255,255,.08);color:#fff}
+  .ocard-btns .accept{background:var(--green);color:#fff;flex:1.4}
+  /* subtle glow around phone */
+  .phone-glow{position:absolute;inset:-40px;background:radial-gradient(circle at 50% 50%,rgba(10,174,77,.12),transparent 60%);pointer-events:none;filter:blur(20px)}
+
+  /* Section shell */
+  section{position:relative}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .section{padding:100px 0}
+  @media (max-width:720px){.section{padding:64px 0}}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 52px}
+  .section-head .eyebrow{margin:0 auto}
+  h2.section-title{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.02em;font-weight:800;margin:16px 0 12px;text-wrap:balance}
+  .section-sub{color:var(--fg-2);font-size:17px;line-height:1.55}
+
+  /* Testimonials */
+  .testis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:960px){.testis{grid-template-columns:1fr}}
+  .testi{margin:0;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--border);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
+  .testi .stars{color:#F5C265;font-size:15px;letter-spacing:2px}
+  .testi blockquote{margin:0;font-size:16px;line-height:1.55;color:var(--fg);text-wrap:pretty;flex:1}
+  .testi blockquote::before{content:"\201C";font-family:Georgia,serif;font-size:48px;line-height:0;color:var(--green-2);margin-right:2px;vertical-align:-14px;opacity:.7}
+  .testi figcaption{color:var(--fg-2);font-size:13px;border-top:1px solid var(--border);padding-top:16px}
+  .testi .who{display:flex;align-items:center;gap:12px}
+  .testi .avi{width:40px;height:40px;border-radius:99px;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);flex:none}
+  .testi .who b{display:block;color:var(--fg);font-size:14px;font-weight:700}
+  .testi .who span{display:block;color:var(--fg-3);font-size:12px;margin-top:1px}
+  .testi-stats{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:28px;background:var(--bg-2);border:1px solid var(--border);border-radius:16px}
+  @media (max-width:720px){.testi-stats{grid-template-columns:1fr 1fr}}
+  .testi-stats > div{text-align:center}
+  .testi-stats b{display:block;font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:28px;font-weight:800;color:var(--green-2);letter-spacing:-.02em}
+  .testi-stats span{display:block;color:var(--fg-2);font-size:12px;margin-top:4px}
+
+  /* How it works — video */
+  .video-shell{
+    max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;
+    background:linear-gradient(135deg,#1a2029,#10141a);
+    border:1px solid var(--border);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.02);
+    position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer
+  }
+  .video-shell::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 50% 50%,rgba(10,174,77,.1),transparent 60%);
+    pointer-events:none
+  }
+  .play-btn{width:84px;height:84px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(10,174,77,.15),0 0 0 24px rgba(10,174,77,.07),0 20px 40px -10px rgba(10,174,77,.4);transition:.2s cubic-bezier(.2,.8,.2,1);position:relative;z-index:2}
+  .video-shell:hover .play-btn{transform:scale(1.05)}
+  .play-btn svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+  .video-caption{position:absolute;bottom:24px;left:28px;font-size:13px;color:var(--fg-2);z-index:2;font-family:var(--font-mono)}
+  .video-timestamp{position:absolute;top:24px;right:28px;font-size:12px;color:var(--fg-3);font-family:var(--font-mono);background:rgba(0,0,0,.4);padding:4px 10px;border-radius:99px;z-index:2}
+
+  /* Install 3 steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:840px){.steps{grid-template-columns:1fr}}
+  .step{background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--border);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+  .step-num{font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--green-2);display:inline-flex;align-items:center;gap:10px}
+  .step-num::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(95,212,137,.3),transparent);display:block;width:60px;margin-left:2px}
+  .step-icon{width:52px;height:52px;border-radius:14px;background:rgba(10,174,77,.1);border:1px solid rgba(10,174,77,.25);display:flex;align-items:center;justify-content:center;margin:20px 0 16px;color:var(--green-2)}
+  .step-icon svg{width:26px;height:26px;stroke-width:1.75}
+  .step h3{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 0 8px}
+  .step p{color:var(--fg-2);font-size:14px;line-height:1.55;margin:0}
+  .tech-note{margin-top:28px;padding:14px 18px;border-radius:12px;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);color:#B6D1FF;font-size:13px;display:flex;align-items:center;gap:10px}
+  .tech-note i{width:16px;height:16px;color:#6EA2FF;flex:none}
+
+  /* Roadmap */
+  .roadmap{position:relative;padding:20px 0}
+  .roadmap-track{position:absolute;top:50%;left:4%;right:4%;height:2px;background:linear-gradient(90deg,var(--green) 0%,var(--green) 25%,rgba(255,255,255,.12) 25%);transform:translateY(-50%);border-radius:2px}
+  .roadmap-items{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media (max-width:840px){.roadmap-items{grid-template-columns:1fr 1fr}.roadmap-track{display:none}}
+  .rm-item{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px 20px;text-align:center;position:relative}
+  .rm-item.live{border-color:rgba(10,174,77,.4);background:linear-gradient(180deg,rgba(10,174,77,.08),var(--panel))}
+  .rm-dot{width:14px;height:14px;border-radius:99px;background:var(--bg-2);border:2px solid rgba(255,255,255,.15);margin:0 auto 16px;position:relative}
+  .rm-item.live .rm-dot{background:var(--green);border-color:var(--green);box-shadow:0 0 0 4px rgba(10,174,77,.2),0 0 16px var(--green-glow)}
+  .rm-logo{width:52px;height:52px;border-radius:14px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:800;font-size:20px;color:#fff}
+  .rm-item .platform{font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .rm-item .status{margin-top:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .rm-item .status.on{color:var(--green-2)}
+  .rm-item .status.off{color:var(--fg-3)}
+  .rm-item .desc{margin-top:10px;font-size:12px;color:var(--fg-2);line-height:1.45}
+
+  /* Pricing */
+  .pricing{display:flex;justify-content:center}
+  .plan{width:100%;max-width:480px;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid rgba(10,174,77,.35);border-radius:24px;padding:36px;position:relative;overflow:hidden;box-shadow:0 40px 80px -30px rgba(10,174,77,.25)}
+  .plan::before{content:"";position:absolute;top:-80px;right:-80px;width:260px;height:260px;background:radial-gradient(circle,rgba(10,174,77,.18),transparent 60%);border-radius:50%}
+  .plan-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--green);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px}
+  .plan h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:18px 0 4px}
+  .plan-tag{color:var(--fg-2);font-size:14px}
+  .plan-price{display:flex;align-items:baseline;gap:8px;margin:22px 0 6px}
+  .plan-price .amt{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:54px;font-weight:800;letter-spacing:-.03em;color:#fff}
+  .plan-price .cur{font-family:var(--font-mono);font-size:16px;color:var(--fg-2);font-weight:600}
+  .plan-price .per{color:var(--fg-3);font-size:14px;margin-left:4px}
+  .plan-promo{display:inline-flex;align-items:center;gap:8px;background:rgba(10,174,77,.12);color:var(--green-2);padding:8px 14px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid rgba(10,174,77,.25);margin-top:6px}
+  .plan-features{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+  .plan-features li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--fg)}
+  .plan-features .tick{flex:none;width:20px;height:20px;border-radius:99px;background:rgba(10,174,77,.15);color:var(--green-2);display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+  .plan-features .tick svg{width:12px;height:12px;stroke-width:3}
+  .plan .btn-primary{width:100%;justify-content:center;margin-top:28px;padding:18px}
+  .plan-foot{margin-top:14px;text-align:center;font-size:12px;color:var(--fg-3)}
+
+  /* FAQ / chatbot */
+  .faq-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  @media (max-width:840px){.faq-wrap{grid-template-columns:1fr}}
+  .faq-intro h3{font-size:22px;margin:0 0 10px;letter-spacing:-.01em}
+  .faq-intro p{color:var(--fg-2);font-size:15px;line-height:1.55}
+  .faq-intro .tg-btn{margin-top:20px;display:inline-flex;align-items:center;gap:10px;background:#229ED9;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;border:0;cursor:pointer}
+  .faq-intro .tg-btn svg{width:18px;height:18px;fill:#fff}
+  .chat{background:var(--panel);border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:520px}
+  .chat-head{padding:16px 20px;background:var(--panel-2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .chat-head .bot{width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;position:relative}
+  .chat-head .bot img{width:22px;height:22px;border-radius:4px}
+  .chat-head .bot::after{content:"";position:absolute;bottom:0;right:0;width:10px;height:10px;background:var(--green-2);border:2px solid var(--panel-2);border-radius:99px}
+  .chat-head .name{font-size:14px;font-weight:700}
+  .chat-head .status{font-size:11px;color:var(--green-2);font-weight:600}
+  .chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:82%;padding:12px 14px;border-radius:14px;font-size:14px;line-height:1.5}
+  .msg.bot{background:var(--panel-2);color:var(--fg);border-top-left-radius:4px;align-self:flex-start}
+  .msg.user{background:var(--green);color:#fff;border-top-right-radius:4px;align-self:flex-end;font-weight:500}
+  .chat-quick{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap;background:var(--bg-2)}
+  .chat-quick button{background:var(--panel-2);border:1px solid var(--border);color:var(--fg);padding:8px 12px;border-radius:99px;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;transition:.12s}
+  .chat-quick button:hover{background:var(--panel);border-color:var(--border-2)}
+
+  /* Floating Telegram */
+  .fab{position:fixed;bottom:28px;right:28px;background:#229ED9;color:#fff;padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 12px 32px rgba(34,158,217,.35),0 2px 8px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;z-index:40;cursor:pointer;border:0;transition:.15s cubic-bezier(.2,.8,.2,1)}
+  .fab:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 40px rgba(34,158,217,.45)}
+  .fab svg{width:20px;height:20px;fill:#fff}
+
+  /* Footer */
+  footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center;color:var(--fg-3);font-size:13px;margin-top:40px}
+  footer .logo{justify-content:center;margin-bottom:14px}
+
+  /* tiny anim */
+  .pulse{animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(95,212,137,.5)}50%{box-shadow:0 0 0 12px rgba(95,212,137,0)}}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo"><img src="assets/logo-navy.png" alt="Neto"><span>Neto</span></a>
+    <nav class="nav-links">
+      <a href="#como">Cómo funciona</a>
+      <a href="#instalacion">Instalación</a>
+      <a href="#roadmap">Plataformas</a>
+      <a href="#precio">Precio</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+    <a href="#precio" class="nav-cta">Probar 15 días gratis</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div>
+    <span class="eyebrow"><span class="dot"></span>Radar de rentabilidad para choferes</span>
+    <h1 class="hero-title">Sabe cuánto ganas <span class="accent">antes</span> de aceptar el viaje.</h1>
+    <p class="hero-sub">El radar inteligente que calcula tu rentabilidad en tiempo real. Maximiza tus ingresos, optimiza tu tiempo. Sin abrir calculadora, sin hacer cuentas en el semáforo.</p>
+    <div class="hero-cta">
+      <button class="btn-primary">
+        <i data-lucide="rocket"></i>
+        Prueba 15 días GRATIS
+      </button>
+      <button class="btn-ghost">
+        <i data-lucide="play-circle"></i>
+        Ver video
+      </button>
+    </div>
+    <div class="trust">
+      <span><i data-lucide="check"></i> Sin tarjeta</span>
+      <span><i data-lucide="check"></i> Cancelas cuando quieras</span>
+      <span><i data-lucide="check"></i> Android 10+</span>
+    </div>
+  </div>
+
+  <!-- Phone mockup with overlay -->
+  <div class="hero-visual">
+    <div class="phone-glow"></div>
+    <div class="phone">
+      <img class="phone-shot" src="assets/hero-phone.png" alt="Neto mostrando +$765/km sobre la pantalla de Cabify" />
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="como">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Cómo funciona</span>
+      <h2 class="section-title">Mira a Neto en acción.</h2>
+      <p class="section-sub">30 segundos para entender cómo el radar lee la pantalla de Cabify y te muestra el neto real.</p>
+    </div>
+    <div class="video-shell" id="video-shell">
+      <span class="video-timestamp">00:00 / 00:30</span>
+      <div class="play-btn pulse"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <span class="video-caption">Demo · sin audio · subtítulos en español</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="section" id="testimonios">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Lo que dicen los conductores</span>
+      <h2 class="section-title">Lo prueban. No lo sueltan.</h2>
+      <p class="section-sub">Conductores beta en Buenos Aires, Córdoba y Rosario usaron Neto durante 3 meses. Esto es lo que dicen.</p>
+    </div>
+    <div class="testis">
+      <figure class="testi">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Antes aceptaba todo y terminaba el día sin saber si había ganado. Con Neto rechazo los viajes que son pérdida y en dos semanas subí un 22% el neto por hora."</blockquote>
+        <figcaption>
+          <div class="who">
+            <div class="avi" style="background:#3B495C">MG</div>
+            <div><b>Martín G.</b><span>Buenos Aires · Cabify · 4 años</span></div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="testi">
+        <div class="stars">★★★★★</div>
+        <blockquote>"El overlay sale justo a tiempo, no tapa nada importante. Lo que más me sirve es el valor por hora: ahí te das cuenta si vale la pena o no."</blockquote>
+        <figcaption>
+          <div class="who">
+            <div class="avi" style="background:#0AAE4D">CR</div>
+            <div><b>Carolina R.</b><span>Córdoba · Cabify · 2 años</span></div>
+          </div>
+        </figcaption>
+      </figure>
+      <figure class="testi">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Lo pagué en una semana nomás con los viajes que dejé de tomar. Antes hacía 12 horas para llegar al objetivo, ahora 9."</blockquote>
+        <figcaption>
+          <div class="who">
+            <div class="avi" style="background:#6B1FB1">JS</div>
+            <div><b>Jorge S.</b><span>Rosario · Cabify + DiDi · 6 años</span></div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="testi-stats">
+      <div><b>2.400+</b><span>conductores activos</span></div>
+      <div><b>+18%</b><span>neto/hora promedio</span></div>
+      <div><b>4.8 ★</b><span>en Google Play</span></div>
+      <div><b>3 meses</b><span>en beta abierta</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section class="section" id="instalacion" style="background:linear-gradient(180deg,transparent,var(--bg-2),transparent)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Instalación</span>
+      <h2 class="section-title">Instalación simple en 3 pasos.</h2>
+      <p class="section-sub">Menos de 2 minutos. Sin root, sin configuraciones raras.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01 —</div>
+        <div class="step-icon"><i data-lucide="download-cloud"></i></div>
+        <h3>Descargá</h3>
+        <p>Baja Neto desde Google Play e instálalo en tu Android. Pesa menos de 20 MB.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02 —</div>
+        <div class="step-icon"><i data-lucide="shield-check"></i></div>
+        <h3>Activa permisos</h3>
+        <p>Activa el <b>Servicio de Accesibilidad</b>. Es fundamental para que el radar lea las solicitudes de viaje.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03 —</div>
+        <div class="step-icon"><i data-lucide="zap"></i></div>
+        <h3>Listo</h3>
+        <p>Abre Cabify y empieza a trabajar. Neto aparece solo cuando llega una solicitud.</p>
+      </div>
+    </div>
+    <div class="tech-note">
+      <i data-lucide="info"></i>
+      <span>Optimizado para Android 10 en adelante. Compatible con <b>HyperOS (Xiaomi)</b>, MIUI, One UI y Android stock.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Hoja de ruta</span>
+      <h2 class="section-title">Estamos creciendo contigo.</h2>
+      <p class="section-sub">Empezamos por Cabify. Sumamos plataformas según el pedido de la comunidad.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-track"></div>
+      <div class="roadmap-items">
+        <div class="rm-item live">
+          <div class="rm-dot"></div>
+          <div class="rm-logo" style="background:#6B1FB1">C</div>
+          <div class="platform">Cabify</div>
+          <div class="status on">✓ Full soporte</div>
+          <div class="desc">Detección automática, desglose completo, alertas de surge.</div>
+        </div>
+        <div class="rm-item">
+          <div class="rm-dot"></div>
+          <div class="rm-logo" style="background:#FF7A00">D</div>
+          <div class="platform">DiDi</div>
+          <div class="status off">En desarrollo</div>
+          <div class="desc">En testing con un grupo cerrado de choferes.</div>
+        </div>
+        <div class="rm-item">
+          <div class="rm-dot"></div>
+          <div class="rm-logo" style="background:#000">U</div>
+          <div class="platform">Uber</div>
+          <div class="status off">Próximamente</div>
+          <div class="desc">Siguiente en la cola. Suscríbete para el lanzamiento.</div>
+        </div>
+        <div class="rm-item">
+          <div class="rm-dot"></div>
+          <div class="rm-logo" style="background:#C1F11D;color:#000">i</div>
+          <div class="platform">InDrive</div>
+          <div class="status off">Próximamente</div>
+          <div class="desc">Con soporte especial para contraofertas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="precio" style="background:linear-gradient(180deg,transparent,var(--bg-2),transparent)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Planes y precios</span>
+      <h2 class="section-title">Un solo plan. Todo incluido.</h2>
+      <p class="section-sub">Sin letra chica. Sin upsells. Un precio, todo el radar.</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <span class="plan-badge">★ Plan Full Radar</span>
+        <h3>Full Radar</h3>
+        <div class="plan-tag">Todo lo que necesitas para decidir mejor.</div>
+        <div class="plan-price">
+          <span class="cur">$</span>
+          <span class="amt">5.000</span>
+          <span class="per">ARS / mes</span>
+        </div>
+        <span class="plan-promo"><i data-lucide="gift" style="width:14px;height:14px"></i> Primeros 15 días de prueba GRATIS</span>
+        <ul class="plan-features">
+          <li><span class="tick"><i data-lucide="check"></i></span>Radar de rentabilidad en tiempo real</li>
+          <li><span class="tick"><i data-lucide="check"></i></span>Valor neto, por km y por hora de cada viaje</li>
+          <li><span class="tick"><i data-lucide="check"></i></span>Estadísticas diarias, semanales y mensuales</li>
+          <li><span class="tick"><i data-lucide="check"></i></span>Alertas de surge y pérdida</li>
+          <li><span class="tick"><i data-lucide="check"></i></span>Actualizaciones automáticas</li>
+          <li><span class="tick"><i data-lucide="check"></i></span>Soporte prioritario por Telegram</li>
+          <li><span class="tick"><i data-lucide="check"></i></span>Información clave para decidir mejor</li>
+        </ul>
+        <button class="btn-primary">
+          <i data-lucide="rocket"></i>
+          Empezar los 15 días gratis
+        </button>
+        <div class="plan-foot">Sin tarjeta de crédito · Cancelas cuando quieras</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ / CHATBOT -->
+<section class="section" id="ayuda">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot"></span>Soporte y ayuda</span>
+      <h2 class="section-title">Preguntas frecuentes.</h2>
+      <p class="section-sub">Respuestas rápidas del bot. Para todo lo demás, escríbenos por Telegram.</p>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-intro">
+        <h3>¿No encuentras tu pregunta?</h3>
+        <p>Nuestro equipo responde por Telegram, en español, de lunes a sábado de 8 a 22h. Respondemos en menos de 10 minutos.</p>
+        <a href="https://t.me/" target="_blank" class="tg-btn">
+          <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          Habla con nosotros por Telegram
+        </a>
+      </div>
+      <div class="chat" id="chat">
+        <div class="chat-head">
+          <div class="bot"><img src="assets/logo-transparent.png" alt=""></div>
+          <div>
+            <div class="name">Neto Bot</div>
+            <div class="status">● En línea</div>
+          </div>
+        </div>
+        <div class="chat-body" id="chat-body"></div>
+        <div class="chat-quick" id="chat-quick"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo"><img src="assets/logo-navy.png" alt="Neto" style="width:24px;height:24px;border-radius:5px"><span>Neto</span></div>
+  <div>© 2026 Neto · Hecho por y para conductores · <a href="#" style="color:var(--fg-2)">Términos</a> · <a href="#" style="color:var(--fg-2)">Privacidad</a></div>
+</footer>
+
+<!-- Floating Telegram FAB -->
+<button class="fab" onclick="document.getElementById('ayuda').scrollIntoView({behavior:'smooth',block:'start'})">
+  <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+  Habla con nosotros
+</button>
+
+<script>
+  lucide.createIcons();
+
+  // FAQ chatbot — canned answers
+  const FAQ = {
+    'greeting': { bot: "¡Hola! Soy el bot de Neto 🤖. Elige una pregunta o escríbenos por Telegram para algo más específico." },
+    'muerto': {
+      user: "¿Por qué el radar dice 'Muerto'?",
+      bot: "'Muerto' significa que el neto estimado es menor al costo operativo del viaje (combustible + desgaste + comisión). Te conviene rechazarlo. Puedes ajustar el umbral en Ajustes → Objetivos."
+    },
+    'renovar': {
+      user: "¿Cómo renuevo la suscripción?",
+      bot: "Se renueva automáticamente. Si quieres pausar o cancelar, ve a Ajustes → Suscripción, o escríbenos por Telegram y lo hacemos juntos en 1 minuto."
+    },
+    'accesibilidad': {
+      user: "¿Por qué pide permiso de Accesibilidad?",
+      bot: "Para leer el texto de las solicitudes de viaje de Cabify (distancia, tarifa, tiempo). Es el único modo técnico de hacerlo en Android. No leemos nada más, ni tocamos tus cuentas."
+    },
+    'datos': {
+      user: "¿Qué hacen con mis datos?",
+      bot: "Nada raro. Los cálculos se hacen en tu teléfono. Solo guardamos estadísticas anónimas para mejorar el producto. No vendemos datos, ni compartimos con plataformas."
+    },
+    'xiaomi': {
+      user: "¿Funciona en Xiaomi / HyperOS?",
+      bot: "Sí. Tenemos una guía específica porque HyperOS/MIUI tienen pasos extra para el permiso de Accesibilidad. Te la enviamos apenas lo instales."
+    },
+    'otras': {
+      user: "¿Cuándo suman Uber y DiDi?",
+      bot: "DiDi está en testing cerrado (Q2 2026). Uber viene después. InDrive queda para fin de año. Suscríbete al newsletter para enterarte primero."
+    }
+  };
+
+  const chatBody = document.getElementById('chat-body');
+  const chatQuick = document.getElementById('chat-quick');
+
+  function addMsg(text, who='bot') {
+    const m = document.createElement('div');
+    m.className = 'msg ' + who;
+    m.textContent = text;
+    chatBody.appendChild(m);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function renderQuick() {
+    chatQuick.innerHTML = '';
+    const keys = ['muerto','renovar','accesibilidad','datos','xiaomi','otras'];
+    keys.forEach(k => {
+      const b = document.createElement('button');
+      b.textContent = FAQ[k].user;
+      b.onclick = () => askFaq(k);
+      chatQuick.appendChild(b);
+    });
+  }
+
+  function askFaq(key) {
+    const q = FAQ[key];
+    addMsg(q.user, 'user');
+    setTimeout(() => addMsg(q.bot, 'bot'), 450);
+  }
+
+  addMsg(FAQ.greeting.bot, 'bot');
+  renderQuick();
+
+  // Video click — wiggle
+  document.getElementById('video-shell').addEventListener('click', () => {
+    const btn = document.querySelector('.play-btn');
+    btn.animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1)'}], 300);
+  });
+</script>
+</body>
+</html>

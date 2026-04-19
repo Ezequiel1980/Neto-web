@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Motion & states</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--bg-elevated);font-family:var(--font-sans);color:var(--fg-1)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg-3);padding:6px 10px 6px 0;border-bottom:1px solid var(--border-subtle);font-weight:600}
+  td{padding:9px 10px 9px 0;border-bottom:1px solid var(--border-subtle);vertical-align:top}
+  td.k{font-family:var(--font-mono);font-size:12px;color:var(--fg-1);font-weight:500;width:140px}
+  td.v{font-family:var(--font-mono);font-size:12px;color:var(--fg-3);width:160px}
+  td.d{color:var(--fg-2)}
+  tr:last-child td{border-bottom:0}
+</style></head>
+<body>
+<table>
+  <tr><th>Token</th><th>Value</th><th>Used for</th></tr>
+  <tr><td class="k">--dur-fast</td><td class="v">120ms</td><td class="d">Hover/press on buttons, chips</td></tr>
+  <tr><td class="k">--dur-base</td><td class="v">200ms</td><td class="d">Sheets, overlay card enter</td></tr>
+  <tr><td class="k">--dur-slow</td><td class="v">320ms</td><td class="d">Number count-up, sheet close</td></tr>
+  <tr><td class="k">--ease-out</td><td class="v">(.2,.8,.2,1)</td><td class="d">Default — decisive, no bounce</td></tr>
+  <tr><td class="k">hover</td><td class="v">bg −4% / +6%</td><td class="d">No color shift</td></tr>
+  <tr><td class="k">press</td><td class="v">scale(.97) + 8%</td><td class="d">120ms max</td></tr>
+  <tr><td class="k">focus</td><td class="v">ring 3px green</td><td class="d">Always keyboard-visible</td></tr>
+  <tr><td class="k">disabled</td><td class="v">opacity .4</td><td class="d">Never grey numbers — hide behind "—"</td></tr>
+</table>
+</body></html>

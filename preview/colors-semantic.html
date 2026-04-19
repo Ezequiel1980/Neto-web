@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Semantic colors</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:20px;background:var(--bg-elevated);font-family:var(--font-sans)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .item{border:1px solid var(--border-subtle);border-radius:var(--r-md);overflow:hidden}
+  .bar{height:44px}
+  .meta{padding:10px 12px 12px}
+  .label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-3)}
+  .name{font-size:14px;font-weight:600;color:var(--fg-1);margin-top:3px}
+  .hex{font-family:var(--font-mono);font-size:11px;color:var(--fg-3);margin-top:2px}
+  .bg{height:18px;margin-top:8px;border-radius:4px}
+</style></head>
+<body>
+  <div class="grid">
+    <div class="item"><div class="bar" style="background:#0AAE4D"></div>
+      <div class="meta"><div class="label">Profit · Rentable</div><div class="name">Green 600</div><div class="hex">#0AAE4D</div>
+        <div class="bg" style="background:#E1F6E8"></div>
+      </div></div>
+    <div class="item"><div class="bar" style="background:#E23B3B"></div>
+      <div class="meta"><div class="label">Loss · Pérdida</div><div class="name">Red</div><div class="hex">#E23B3B</div>
+        <div class="bg" style="background:#FDECEC"></div>
+      </div></div>
+    <div class="item"><div class="bar" style="background:#F5A524"></div>
+      <div class="meta"><div class="label">Warn · Surge</div><div class="name">Amber</div><div class="hex">#F5A524</div>
+        <div class="bg" style="background:#FEF3DA"></div>
+      </div></div>
+    <div class="item"><div class="bar" style="background:#3B82F6"></div>
+      <div class="meta"><div class="label">Info</div><div class="name">Blue</div><div class="hex">#3B82F6</div>
+        <div class="bg" style="background:#E8F0FE"></div>
+      </div></div>
+  </div>
+</body></html>

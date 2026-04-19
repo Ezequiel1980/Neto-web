@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Badges</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;padding:22px;background:var(--bg-elevated);font-family:var(--font-sans)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .row:last-child{margin-bottom:0}
+  .lbl{width:90px;flex:none;font-size:11px;color:var(--fg-3);font-family:var(--font-mono)}
+  .b{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:12px;font-weight:600}
+  .profit{background:#E1F6E8;color:#098A40}
+  .loss{background:#FDECEC;color:#B9241F}
+  .warn{background:#FEF3DA;color:#8F5C0A}
+  .info{background:#E8F0FE;color:#1E54C7}
+  .neu{background:var(--navy-100);color:var(--navy-700)}
+  .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .chip{padding:6px 12px;border-radius:9999px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:500;color:var(--fg-1)}
+  .chip.on{background:var(--navy-700);color:#fff;border-color:var(--navy-700)}
+</style></head>
+<body>
+  <div class="row"><div class="lbl">status</div>
+    <span class="b profit"><span class="dot"></span>Rentable</span>
+    <span class="b warn"><span class="dot"></span>Marginal</span>
+    <span class="b loss"><span class="dot"></span>Pérdida</span>
+    <span class="b info"><span class="dot"></span>Surge x1.3</span>
+    <span class="b neu">Sin datos</span>
+  </div>
+  <div class="row"><div class="lbl">chips</div>
+    <span class="chip on">Hoy</span>
+    <span class="chip">Semana</span>
+    <span class="chip">Mes</span>
+    <span class="chip">Personalizado</span>
+  </div>
+</body></html>
